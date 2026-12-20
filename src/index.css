@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family:
+      'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic', 'Meiryo',
+      system-ui, sans-serif;
+    background: linear-gradient(180deg, #e6eef5 0%, #f4f7fa 45%, #edf2f7 100%);
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  button {
+    touch-action: manipulation;
+  }
+}
+
+.stage-backdrop {
+  background-image:
+    radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 55%),
+    radial-gradient(circle at 85% 20%, rgba(217, 226, 236, 0.7) 0%, rgba(217, 226, 236, 0) 50%),
+    linear-gradient(180deg, #f8fafc 0%, #e9f0f7 100%);
+}
+
+.dialogue-caret {
+  animation: blinkCaret 1s steps(2, start) infinite;
+}
+
+@keyframes blinkCaret {
+  0%,
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 0.35;
+    transform: translateY(2px);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

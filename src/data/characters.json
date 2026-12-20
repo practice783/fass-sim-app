@@ -1,0 +1,102 @@
+{
+  "sato": {
+    "id": "sato",
+    "name": "佐藤 部長",
+    "shortName": "佐藤",
+    "role": "経理部長・メンター",
+    "department": "経理部",
+    "bio": "冷静で的確な判断を下す頼れる上司。正解時は褒めてくれ、誤答時は実務リスクと正しい処理を丁寧に教えてくれる。",
+    "theme": {
+      "bg": "#eef3f8",
+      "border": "#1e3a5f",
+      "accent": "#102a43",
+      "badgeBg": "#d9e2ec",
+      "badgeText": "#102a43",
+      "ring": "#334e68"
+    },
+    "moodLabels": {
+      "normal": "通常",
+      "smile": "納得",
+      "hurry": "焦り",
+      "shock": "驚き",
+      "serious": "真剣",
+      "angry": "注意",
+      "thinking": "思案"
+    }
+  },
+  "tanaka": {
+    "id": "tanaka",
+    "name": "田中",
+    "shortName": "田中",
+    "role": "営業部エース",
+    "department": "営業部",
+    "bio": "売上目標に誰より必死な営業のエース。勢い余って強引な売上計上や与信の甘い取引を持ち込んでくる。",
+    "theme": {
+      "bg": "#fff7ed",
+      "border": "#c2410c",
+      "accent": "#b45309",
+      "badgeBg": "#ffedd5",
+      "badgeText": "#9a3412",
+      "ring": "#ea580c"
+    },
+    "moodLabels": {
+      "normal": "通常",
+      "smile": "笑顔",
+      "hurry": "焦り",
+      "shock": "ショック",
+      "serious": "真剣",
+      "angry": "不満",
+      "thinking": "悩み"
+    }
+  },
+  "suzuki": {
+    "id": "suzuki",
+    "name": "鈴木",
+    "shortName": "鈴木",
+    "role": "工場長",
+    "department": "製造部（第一工場）",
+    "bio": "頼れる現場肌だが会計ルールは少し苦手。設備購入・修繕・在庫管理・除却などの相談を持ち込んでくる。",
+    "theme": {
+      "bg": "#ecfdf5",
+      "border": "#0f766e",
+      "accent": "#0d9488",
+      "badgeBg": "#ccfbf1",
+      "badgeText": "#115e59",
+      "ring": "#0f766e"
+    },
+    "moodLabels": {
+      "normal": "通常",
+      "smile": "安心",
+      "hurry": "慌て",
+      "shock": "驚き",
+      "serious": "真剣",
+      "angry": "困惑",
+      "thinking": "疑問"
+    }
+  },
+  "takahashi": {
+    "id": "takahashi",
+    "name": "高橋",
+    "shortName": "高橋",
+    "role": "公認会計士（監査法人）",
+    "department": "外部監査",
+    "bio": "中間・期末監査で現れる冷静なチェック役。処理ミスや根拠不足があると、鋭く的確に指摘してくる。",
+    "theme": {
+      "bg": "#f1f5f9",
+      "border": "#334155",
+      "accent": "#475569",
+      "badgeBg": "#e2e8f0",
+      "badgeText": "#1e293b",
+      "ring": "#475569"
+    },
+    "moodLabels": {
+      "normal": "通常",
+      "smile": "承認",
+      "hurry": "懸念",
+      "shock": "驚愕",
+      "serious": "指摘",
+      "angry": "厳格",
+      "thinking": "確認"
+    }
+  }
+}

@@ -1,0 +1,932 @@
+[
+  {
+    "id": "asset_01",
+    "category": "assets",
+    "month": "4月（期中）",
+    "subCategory": "債権",
+    "title": "3月末出荷の売上、いつ計上する？",
+    "evidence": {
+      "documentTitle": "出荷・検収報告書（A社案件）",
+      "items": [
+        { "label": "出荷日", "value": "3月31日" },
+        { "label": "顧客検収日", "value": "4月2日" },
+        { "label": "契約条件", "value": "検収基準" },
+        { "label": "金額", "value": "500万円" }
+      ]
+    },
+    "introDialogues": [
+      {
+        "speaker": "tanaka",
+        "mood": "hurry",
+        "text": "お疲れ様！3月31日に出荷したA社の500万円、ギリギリ今期（3月）の売上に間に合ったよね？"
+      },
+      {
+        "speaker": "tanaka",
+        "mood": "normal",
+        "text": "営業目標がかかってるんだ。出荷日基準で3月計上に回しておいてくれないかな！"
+      },
+      {
+        "speaker": "sato",
+        "mood": "thinking",
+        "text": "おっ、期末をまたぐ取引だな。返事をする前に、まず契約条件を確認するのを忘れるなよ。"
+      }
+    ],
+    "prompt": "田中への返答を選んでください（資料ボタンで契約条件を確認できます）",
+    "choices": [
+      {
+        "text": "契約条件を確認しましたが「検収基準」なので、4月2日の売上として計上します。",
+        "isCorrect": true,
+        "impact": { "assetHealth": 10, "profit": 0, "auditRisk": -5 },
+        "reactionDialogues": [
+          {
+            "speaker": "tanaka",
+            "mood": "shock",
+            "text": "うわっ、ダメか…！せっかく31日にトラックへ積み込んだのに厳しいなぁ。"
+          },
+          {
+            "speaker": "sato",
+            "mood": "smile",
+            "text": "ナイス判断だ。収益認識は「契約上の履行義務がいつ充足されるか」がすべて。検収基準なら検収日に計上するのが鉄則だよ。"
+          },
+          {
+            "speaker": "tanaka",
+            "mood": "normal",
+            "text": "わかったよ、来期のスタートダッシュ売上として気持ちを切り替える！"
+          }
+        ]
+      },
+      {
+        "text": "3月31日に出荷済みなので、営業目標に合わせて3月の売上・売掛金で計上します。",
+        "isCorrect": false,
+        "impact": { "assetHealth": -10, "profit": 10, "auditRisk": 15 },
+        "reactionDialogues": [
+          {
+            "speaker": "tanaka",
+            "mood": "smile",
+            "text": "おおっ、さすが経理！助かるよ、これで目標達成だ！"
+          },
+          {
+            "speaker": "takahashi",
+            "mood": "serious",
+            "text": "（期末監査にて）…少し待ってください。A社との契約書を確認したところ『検収基準』ですね。検収は4月2日なので、これは売上の前倒し計上（カットオフ違反）です。"
+          },
+          {
+            "speaker": "sato",
+            "mood": "angry",
+            "text": "まずいぞ…！契約条件を見ずに出荷日で処理してはいけない。売掛金と売上の架空前倒しになる。今すぐ4月計上に修正しよう。"
+          }
+        ]
+      },
+      {
+        "text": "念のためA社から現金が振り込まれたタイミング（入金日）で売上計上します。",
+        "isCorrect": false,
+        "impact": { "assetHealth": -5, "profit": -5, "auditRisk": 10 },
+        "reactionDialogues": [
+          {
+            "speaker": "tanaka",
+            "mood": "shock",
+            "text": "えっ、入金は翌月末の予定だよ？そこまで売上にならないのか？"
+          },
+          {
+            "speaker": "sato",
+            "mood": "serious",
+            "text": "それは現金主義の処理だ。企業会計は「発生主義・実現主義」が原則。売上の計上と入金のタイミングは切り離して、検収日の4月2日で売掛金計上するのが正しいぞ。"
+          }
+        ]
+      }
+    ],
+    "fassPoint": "【債権管理・収益認識】売上の計上時期は、出荷基準・着荷基準・検収基準など「契約上の履行義務の充足時点」で判断します。期末をまたぐ取引（カットオフ）は監査でも最重点チェック項目です。"
+  },
+  {
+    "id": "asset_02",
+    "category": "assets",
+    "month": "5月（期中）",
+    "subCategory": "債権",
+    "title": "大口受注！でも与信限度額がギリギリ…",
+    "evidence": {
+      "documentTitle": "与信管理台帳・債権年齢表（B社）",
+      "items": [
+        { "label": "B社 与信限度額", "value": "1,000万円" },
+        { "label": "現在の売掛金残高", "value": "950万円" },
+        { "label": "うち支払期日超過", "value": "300万円（60日超滞留）" },
+        { "label": "今回の新規受注（掛）", "value": "400万円" }
+      ]
+    },
+    "introDialogues": [
+      {
+        "speaker": "tanaka",
+        "mood": "smile",
+        "text": "朗報！B社から追加で400万円の大口オーダーを取ってきたぞ！"
+      },
+      {
+        "speaker": "tanaka",
+        "mood": "hurry",
+        "text": "先方が急ぎで納品希望なんだ。支払いはいつも通りの掛売（翌月末払い）で、今日中に受注承認を押してくれ！"
+      },
+      {
+        "speaker": "sato",
+        "mood": "serious",
+        "text": "ふむ、大口はありがたいが…。B社の与信限度額と過去の入金状況は確認できているか？"
+      }
+    ],
+    "prompt": "与信管理台帳を踏まえ、田中への対応を選んでください",
+    "choices": [
+      {
+        "text": "与信枠を大幅に超え、滞留債権もあるため承認保留にします。既存債権の回収確認や前受金・担保条件を協議しましょう。",
+        "isCorrect": true,
+        "impact": { "assetHealth": 5, "profit": 5, "auditRisk": -2 },
+        "reactionDialogues": [
+          {
+            "speaker": "tanaka",
+            "mood": "shock",
+            "text": "えっ、60日超の未回収が300万円もあったのか…！営業側で入金確認が漏れてたよ。"
+          },
+          {
+            "speaker": "sato",
+            "mood": "smile",
+            "text": "お見事だ。売掛金が増えても回収できなければただの損失になる。与信超過時は「既存債権回収＋前受金や保証」などの保全策を取ってから判断するのが基本だ。"
+          },
+          {
+            "speaker": "tanaka",
+            "mood": "normal",
+            "text": "すぐB社の経理に連絡して滞留分の入金予定を詰めてくるよ。教えてくれてありがとう！"
+          }
+        ]
+      },
+      {
+        "text": "せっかくの大口案件なので、今回だけ例外として無条件で掛売を承認します。",
+        "isCorrect": false,
+        "impact": { "assetHealth": -12, "profit": 5, "auditRisk": 12 },
+        "reactionDialogues": [
+          {
+            "speaker": "tanaka",
+            "mood": "smile",
+            "text": "助かる！やっぱりスピード重視でいかないとね！"
+          },
+          {
+            "speaker": "sato",
+            "mood": "angry",
+            "text": "（翌月の会議にて）待ってくれ！B社の売掛残高が1,350万円に膨らみ、さらに支払いが止まったぞ。与信限度額を超えて60日超の滞留がある先へ無条件出荷とは何事だ！"
+          },
+          {
+            "speaker": "sato",
+            "mood": "serious",
+            "text": "売上を上げる前に「回収できるか」を守るのが与信管理だ。今後は限度額超過時の稟議と保全策を徹底しよう。"
+          }
+        ]
+      },
+      {
+        "text": "60日超の滞留は少額なので気にせず、まずは売上を伸ばすために与信枠を自動で2,000万円に引き上げます。",
+        "isCorrect": false,
+        "impact": { "assetHealth": -10, "profit": 3, "auditRisk": 15 },
+        "reactionDialogues": [
+          {
+            "speaker": "takahashi",
+            "mood": "serious",
+            "text": "（中間監査にて）B社の与信限度額が根拠なく倍増していますね。しかも期日超過債権が放置されており、内部統制の不備として指摘せざるを得ません。"
+          },
+          {
+            "speaker": "sato",
+            "mood": "angry",
+            "text": "与信枠の見直しには決算書や信用調査などの客観的な審査と正式な承認権限が必要だ。場当たり的に枠を広げてはいけないぞ。"
+          }
+        ]
+      }
+    ],
+    "fassPoint": "【債権管理・与信管理】与信限度額を超える受注や支払遅延（滞留債権）がある場合は、そのまま掛売を進めず「①出荷保留・稟議審査 ②既存債権の回収確認 ③前受金・担保・保証等の保全策」を講じます。"
+  },
+  {
+    "id": "asset_03",
+    "category": "assets",
+    "month": "6月（期中）",
+    "subCategory": "固定資産",
+    "title": "新工場マシン導入！運賃と据付費はどうする？",
+    "evidence": {
+      "documentTitle": "請求書・検収書（新加工機械一式）",
+      "items": [
+        { "label": "機械本体価格", "value": "800万円" },
+        { "label": "工場までの引取運賃", "value": "40万円" },
+        { "label": "据付工事・試運転費", "value": "60万円" },
+        { "label": "支払合計（税抜）", "value": "900万円" }
+      ]
+    },
+    "introDialogues": [
+      {
+        "speaker": "suzuki",
+        "mood": "smile",
+        "text": "経理さん、待ちに待った新しい加工機械が第一工場に入ったぞ！これで生産効率がグッと上がる。"
+      },
+      {
+        "speaker": "suzuki",
+        "mood": "thinking",
+        "text": "請求書は本体800万、運賃40万、据付と試運転で60万だ。運賃や据付費はまとめて今期の経費で落としといていいんだよな？"
+      }
+    ],
+    "prompt": "請求書の内容を踏まえ、鈴木工場長への返答を選んでください",
+    "choices": [
+      {
+        "text": "運賃と据付・試運転費は使用開始に必要な付随費用なので、本体と合算し900万円を「機械装置」に計上します。",
+        "isCorrect": true,
+        "impact": { "assetHealth": 5, "profit": 8, "auditRisk": -2 },
+        "reactionDialogues": [
+          {
+            "speaker": "suzuki",
+            "mood": "shock",
+            "text": "ほう！運送費も据付代も機械の値段に含まれるのか。てっきり送料は経費だと思ってたよ。"
+          },
+          {
+            "speaker": "sato",
+            "mood": "smile",
+            "text": "その通り。固定資産の取得原価には「事業の用に供するまでにかかった付随費用」をすべて含めるんだ。結果的に減価償却で複数年に分けて費用化されるぞ。"
+          },
+          {
+            "speaker": "suzuki",
+            "mood": "smile",
+            "text": "勉強になったよ！稼働開始日もしっかり連絡するな。"
+          }
+        ]
+      },
+      {
+        "text": "工場長の言う通り、本体800万円だけ固定資産にして、運賃40万円と据付費60万円は今期の費用にします。",
+        "isCorrect": false,
+        "impact": { "assetHealth": -5, "profit": -10, "auditRisk": 12 },
+        "reactionDialogues": [
+          {
+            "speaker": "suzuki",
+            "mood": "smile",
+            "text": "おお、やっぱりそうだよな！ありがとう。"
+          },
+          {
+            "speaker": "takahashi",
+            "mood": "serious",
+            "text": "（監査にて）新規機械の取得原価が800万円になっていますが、引取運賃や据付・試運転費の100万円が費用処理されています。資産の過少計上・費用の過大計上です。"
+          },
+          {
+            "speaker": "sato",
+            "mood": "angry",
+            "text": "付随費用を全額一括費用にすると、今期の利益が100万円近くズレてしまう。取得原価900万円で再計上し、減価償却費もやり直しだ。"
+          }
+        ]
+      },
+      {
+        "text": "請求書が分かれていないので、900万円全額を今期の「消耗品費」として一括処理します。",
+        "isCorrect": false,
+        "impact": { "assetHealth": -15, "profit": -15, "auditRisk": 18 },
+        "reactionDialogues": [
+          {
+            "speaker": "suzuki",
+            "mood": "shock",
+            "text": "900万円の機械を消耗品扱い！？それはさすがにまずくないか…？"
+          },
+          {
+            "speaker": "sato",
+            "mood": "angry",
+            "text": "大問題だ！長期にわたり使用する高額な設備は固定資産に計上し、耐用年数にわたって減価償却する。全額一括費用は粉飾に等しい誤処理になるぞ！"
+          }
+        ]
+      }
+    ],
+    "fassPoint": "【固定資産・取得原価】有形固定資産の取得原価は「購入代価＋付随費用（引取運賃・荷役費・据付費・試運転費・購入手数料等）」です。稼働できる状態にするまでに直接要した費用は資産に含めます。"
+  },
+  {
+    "id": "asset_04",
+    "category": "assets",
+    "month": "8月（期中）",
+    "subCategory": "固定資産",
+    "title": "工場改修の350万円、修繕費か資産か？",
+    "evidence": {
+      "documentTitle": "工場改修工事 見積書・作業内訳",
+      "items": [
+        { "label": "① ライン自動化・高速化改造", "value": "300万円（生産能力1.5倍）" },
+        { "label": "② 屋根の雨漏り補修", "value": "50万円（原状回復）" },
+        { "label": "工事合計金額", "value": "350万円（税抜）" },
+        { "label": "請求書記載", "value": "内訳明細あり" }
+      ]
+    },
+    "introDialogues": [
+      {
+        "speaker": "suzuki",
+        "mood": "hurry",
+        "text": "お盆休みを使って第一工場の改修工事を終わらせたぞ！合計350万円だ。"
+      },
+      {
+        "speaker": "suzuki",
+        "mood": "normal",
+        "text": "内訳はラインの自動化改造が300万と、雨漏り修理が50万。「工場改修費」だし、まとめて修繕費で処理していいよな？"
+      }
+    ],
+    "prompt": "工事の内訳を踏まえ、適切な処理方針を選んでください",
+    "choices": [
+      {
+        "text": "生産能力を高める改造300万円は「資本的支出（固定資産）」、雨漏りの原状回復50万円は「修繕費」に区分して計上します。",
+        "isCorrect": true,
+        "impact": { "assetHealth": 5, "profit": 8, "auditRisk": -2 },
+        "reactionDialogues": [
+          {
+            "speaker": "suzuki",
+            "mood": "thinking",
+            "text": "なるほどなぁ。同じ業者への請求でも、中身によって処理が変わるのか。"
+          },
+          {
+            "speaker": "sato",
+            "mood": "smile",
+            "text": "完璧な区分だ！価値や生産能力が増えるものは資本的支出、元の状態を維持・回復するものは修繕費。内訳明細があるから正確に分けられるな。"
+          },
+          {
+            "speaker": "suzuki",
+            "mood": "smile",
+            "text": "よし、次からは工事の発注前に必ず内訳書をもらって経理に回すよ。"
+          }
+        ]
+      },
+      {
+        "text": "すべて「工場のメンテナンス」の一環として、350万円全額を今期の修繕費に計上します。",
+        "isCorrect": false,
+        "impact": { "assetHealth": -8, "profit": -12, "auditRisk": 15 },
+        "reactionDialogues": [
+          {
+            "speaker": "suzuki",
+            "mood": "smile",
+            "text": "おお、まとまっててわかりやすいな。助かるよ。"
+          },
+          {
+            "speaker": "takahashi",
+            "mood": "serious",
+            "text": "（監査にて）350万円の修繕費に、生産能力を1.5倍に引き上げる自動化改造（300万円）が含まれています。これは明らかに資本的支出であり、修繕費処理は認められません。"
+          },
+          {
+            "speaker": "sato",
+            "mood": "angry",
+            "text": "利益が大幅に圧縮されてしまうし、税務調査でも否認リスクが高いぞ。明細に基づいて300万円を固定資産に振り替えよう。"
+          }
+        ]
+      },
+      {
+        "text": "金額が大きいので、雨漏り補修50万円も含めて350万円全額を固定資産に計上します。",
+        "isCorrect": false,
+        "impact": { "assetHealth": -3, "profit": 5, "auditRisk": 10 },
+        "reactionDialogues": [
+          {
+            "speaker": "suzuki",
+            "mood": "shock",
+            "text": "えっ、屋根の雨漏り直しただけなのに資産価値が上がったことになるのか？"
+          },
+          {
+            "speaker": "sato",
+            "mood": "serious",
+            "text": "内訳が明確なのに原状回復費用まで資産にしてしまうと、資産と利益の過大計上になる。50万円の雨漏り補修は修繕費、300万円の改造だけ資本的支出に分けるのが正しいんだ。"
+          }
+        ]
+      }
+    ],
+    "fassPoint": "【固定資産・修繕費と資本的支出】支出により「資産の価値増加・使用可能期間の延長」が生じるなら資本的支出（固定資産計上）。「通常の維持管理・原状回復」なら修繕費（費用処理）に区分します。"
+  },
+  {
+    "id": "asset_05",
+    "category": "assets",
+    "month": "9月（中間決算）",
+    "subCategory": "棚卸資産",
+    "title": "中間棚卸で在庫が40個足りない！？",
+    "evidence": {
+      "documentTitle": "中間実地棚卸 差異報告書（部品C）",
+      "items": [
+        { "label": "帳簿在庫数量", "value": "1,000個（単価2,000円）" },
+        { "label": "実地棚卸数量", "value": "960個（40個不足）" },
+        { "label": "差異金額", "value": "80,000円（4%減）" },
+        { "label": "原因調査メモ", "value": "加工・保管時の通常損耗" }
+      ]
+    },
+    "introDialogues": [
+      {
+        "speaker": "suzuki",
+        "mood": "hurry",
+        "text": "大変だ！中間決算の実地棚卸をしたら、部品Cが帳簿より40個少なかったんだ…"
+      },
+      {
+        "speaker": "suzuki",
+        "mood": "thinking",
+        "text": "原因は調べたけど、盗難じゃなくて作業中の細かい損耗が積み重なったみたいだ。どう処理すればいい？"
+      }
+    ],
+    "prompt": "実地棚卸の差異報告書を踏まえ、正しい処理を選んでください",
+    "choices": [
+      {
+        "text": "帳簿を実地数量960個に修正し、不足8万円は「棚卸減耗損」として計上します。原価性があるため売上原価（製造原価）に含めます。",
+        "isCorrect": true,
+        "impact": { "assetHealth": 5, "profit": -3, "auditRisk": -2 },
+        "reactionDialogues": [
+          {
+            "speaker": "suzuki",
+            "mood": "normal",
+            "text": "やっぱり数字は現物に合わせるんだな。しかも通常損耗なら原価扱いなのか。"
+          },
+          {
+            "speaker": "sato",
+            "mood": "smile",
+            "text": "よく整理できているな。まずは実地数量に合わせて資産を修正するのが基本。通常範囲の減耗は原価性あり＝売上原価（または製造原価）、異常な減耗は営業外・特別損失へ区分するんだ。"
+          },
+          {
+            "speaker": "suzuki",
+            "mood": "smile",
+            "text": "現場でも定期的なカウントを増やして、ロス自体を減らすようにするよ！"
+          }
+        ]
+      },
+      {
+        "text": "8万円と少額なので帳簿は1,000個のまま据え置き、期末の本決算でまとめて調整します。",
+        "isCorrect": false,
+        "impact": { "assetHealth": -10, "profit": 4, "auditRisk": 12 },
+        "reactionDialogues": [
+          {
+            "speaker": "suzuki",
+            "mood": "smile",
+            "text": "おお、そうしてくれると現場の報告も楽になるなぁ。"
+          },
+          {
+            "speaker": "takahashi",
+            "mood": "serious",
+            "text": "（中間レビューにて）実地棚卸で40個不足が判明しているのに、帳簿在庫が1,000個のままです。現物と帳簿の不一致を放置するのは棚卸資産の過大計上です。"
+          },
+          {
+            "speaker": "sato",
+            "mood": "angry",
+            "text": "金額の大小にかかわらず、把握できた棚卸差異はただちに帳簿へ反映させろ。今すぐ960個に修正しよう。"
+          }
+        ]
+      },
+      {
+        "text": "通常損耗の分もすべて「特別損失」に計上して、工場の責任を明確にします。",
+        "isCorrect": false,
+        "impact": { "assetHealth": 2, "profit": -3, "auditRisk": 8 },
+        "reactionDialogues": [
+          {
+            "speaker": "suzuki",
+            "mood": "shock",
+            "text": "ええっ、通常の作業ロスまで異常事態（特別損失）扱いになるのか！？"
+          },
+          {
+            "speaker": "sato",
+            "mood": "serious",
+            "text": "区分が間違っているぞ。原価性のある通常減耗を特別損失にすると、売上総利益や営業利益が実態より過大に見えてしまう。売上原価（製造原価）に含めるのがルールだ。"
+          }
+        ]
+      }
+    ],
+    "fassPoint": "【棚卸資産・棚卸減耗損】実地棚卸で数量不足が判明したら実地数量へ修正し「棚卸減耗損」を計上します。原価性あり（通常損耗）→売上原価（製造原価）、原価性なし（異常損耗・盗難等）→営業外費用または特別損失。"
+  },
+  {
+    "id": "asset_06",
+    "category": "assets",
+    "month": "11月（期中）",
+    "subCategory": "固定資産",
+    "title": "600万円のリース契約、どう処理する？",
+    "evidence": {
+      "documentTitle": "リース契約書 要約（最新検査装置）",
+      "items": [
+        { "label": "物件の見積現金購入価額", "value": "600万円" },
+        { "label": "リース期間 / 耐用年数", "value": "5年 / 6年（約83%）" },
+        { "label": "解約条件", "value": "原則解約不能" },
+        { "label": "リース料総額の現在価値", "value": "約570万円（95%）" }
+      ]
+    },
+    "introDialogues": [
+      {
+        "speaker": "suzuki",
+        "mood": "smile",
+        "text": "新しい検査装置、一括で買う予算がないから5年リースで導入することにしたぞ！"
+      },
+      {
+        "speaker": "suzuki",
+        "mood": "normal",
+        "text": "所有権はリース会社のものだし、毎月の支払額を「賃借料」で経費にしとけばいいんだよな？"
+      }
+    ],
+    "prompt": "リース契約書の内容を確認し、会計処理を選んでください",
+    "choices": [
+      {
+        "text": "解約不能・フルペイアウトの要件を満たすファイナンス・リースなので、リース資産とリース債務を計上（売買処理）します。",
+        "isCorrect": true,
+        "impact": { "assetHealth": 5, "profit": 0, "auditRisk": -2 },
+        "reactionDialogues": [
+          {
+            "speaker": "suzuki",
+            "mood": "shock",
+            "text": "所有権がうちになくても、会社の資産（B/S）に載せるのか！？驚いたなぁ。"
+          },
+          {
+            "speaker": "sato",
+            "mood": "smile",
+            "text": "よく見抜いたな！経済的実態が割賦購入と同じ「ファイナンス・リース」は原則として売買処理（オンバランス）するんだ。FASSでも超頻出のポイントだよ。"
+          },
+          {
+            "speaker": "suzuki",
+            "mood": "normal",
+            "text": "なるほど、借金して買ったのと実態が同じならB/Sに載せるわけか。納得したよ！"
+          }
+        ]
+      },
+      {
+        "text": "法的な所有権がリース会社にあるので、オペレーティング・リースとして毎月の支払額を賃借料で費用処理します。",
+        "isCorrect": false,
+        "impact": { "assetHealth": -10, "profit": 2, "auditRisk": 15 },
+        "reactionDialogues": [
+          {
+            "speaker": "suzuki",
+            "mood": "smile",
+            "text": "おお、これならB/Sがスリムで管理も楽だな！"
+          },
+          {
+            "speaker": "takahashi",
+            "mood": "serious",
+            "text": "（監査にて）この契約は解約不能で、現在価値が購入価額の95%（90%以上）・期間も耐用年数の83%（75%以上）です。ファイナンス・リースなのにオフバランス処理は誤りです。"
+          },
+          {
+            "speaker": "sato",
+            "mood": "angry",
+            "text": "リース資産とリース債務の計上漏れだ。実質重視（所有権よりも経済的実態）で判定するのが会計の大原則だぞ！"
+          }
+        ]
+      },
+      {
+        "text": "契約期間分のリース料総額を、契約初日にまとめて「前払費用」から今期の経費として一括計上します。",
+        "isCorrect": false,
+        "impact": { "assetHealth": -8, "profit": -15, "auditRisk": 16 },
+        "reactionDialogues": [
+          {
+            "speaker": "sato",
+            "mood": "angry",
+            "text": "ちょっと待て！5年分の検査装置コストを初年度に全額費用化したら、期間損益がめちゃくちゃになる。"
+          },
+          {
+            "speaker": "sato",
+            "mood": "serious",
+            "text": "ファイナンス・リースは「リース資産／リース債務」を計上し、減価償却費と支払利息に分けて複数年で認識するんだぞ。"
+          }
+        ]
+      }
+    ],
+    "fassPoint": "【固定資産・リース会計】①解約不能 ②フルペイアウト（現在価値基準90%以上または経済的耐用年数基準75%以上）を満たす契約はファイナンス・リース。原則として「売買処理（オンバランス）」を行います。"
+  },
+  {
+    "id": "asset_07",
+    "category": "assets",
+    "month": "1月（期中）",
+    "subCategory": "債権",
+    "title": "得意先D社が民事再生を申請！",
+    "evidence": {
+      "documentTitle": "D社 債権保全・担保評価シート",
+      "items": [
+        { "label": "D社 売掛金残高", "value": "1,000万円" },
+        { "label": "状況", "value": "民事再生手続開始を申請" },
+        { "label": "担保不動産の処分見込額", "value": "400万円" },
+        { "label": "無担保（回収不能見込）額", "value": "600万円" }
+      ]
+    },
+    "introDialogues": [
+      {
+        "speaker": "tanaka",
+        "mood": "shock",
+        "text": "経理さん、大変なことになった！お得意先のD社がさっき民事再生を申請したらしい…！"
+      },
+      {
+        "speaker": "tanaka",
+        "mood": "hurry",
+        "text": "売掛金が1,000万円残ってるんだ。まだ再生案が確定してないから、何もしないで様子を見るしかないのかな？"
+      },
+      {
+        "speaker": "sato",
+        "mood": "serious",
+        "text": "落ち着いて担保の状況を確認しよう。破綻した先への債権は、一般の売掛金と同じ扱いはできないぞ。"
+      }
+    ],
+    "prompt": "担保評価シートを踏まえ、必要な会計処理を選んでください",
+    "choices": [
+      {
+        "text": "一般の売掛金から「破産更生債権等」へ区分変更し、担保処分見込400万円を控除した600万円を貸倒引当金に計上します。",
+        "isCorrect": true,
+        "impact": { "assetHealth": 5, "profit": -5, "auditRisk": -2 },
+        "reactionDialogues": [
+          {
+            "speaker": "sato",
+            "mood": "smile",
+            "text": "冷静で完璧な判断だ！破産更生債権等へ振り替えたうえで、担保や保証による回収見込額を差し引いた残額（財務内容評価法）を引き当てるのが実務の王道だ。"
+          },
+          {
+            "speaker": "tanaka",
+            "mood": "normal",
+            "text": "なるほど、全額消すんじゃなくて担保の400万円分は残すのか。法務にもすぐ債権届出の相談をするよ！"
+          }
+        ]
+      },
+      {
+        "text": "再生計画が正式に決まるまでは確定していないので、通常の売掛金1,000万円のまま放置します。",
+        "isCorrect": false,
+        "impact": { "assetHealth": -15, "profit": 10, "auditRisk": 18 },
+        "reactionDialogues": [
+          {
+            "speaker": "tanaka",
+            "mood": "normal",
+            "text": "そうか、確定するまでは何もしなくていいのか。ちょっとホッとしたよ。"
+          },
+          {
+            "speaker": "takahashi",
+            "mood": "serious",
+            "text": "（期末監査にて）民事再生を申請したD社への売掛金1,000万円がそのまま流動資産に残り、引当金もゼロです。重要な虚偽表示にあたる過大計上です。"
+          },
+          {
+            "speaker": "sato",
+            "mood": "angry",
+            "text": "損失が確定してから処理するのでは遅い。回収可能性が著しく悪化した時点で保守的に引当金を積むのが決算の鉄則だぞ！"
+          }
+        ]
+      },
+      {
+        "text": "どうせ戻ってこないだろうから、担保の有無を無視して1,000万円全額を今期の「貸倒損失」として償却します。",
+        "isCorrect": false,
+        "impact": { "assetHealth": -5, "profit": -10, "auditRisk": 14 },
+        "reactionDialogues": [
+          {
+            "speaker": "sato",
+            "mood": "serious",
+            "text": "気持ちはわかるがやりすぎだ！担保の処分見込額400万円がまだ残っているのに、1,000万円全額を貸倒損失にするのは過大損失計上だぞ。"
+          },
+          {
+            "speaker": "takahashi",
+            "mood": "thinking",
+            "text": "法的にも債権消滅が確定していません。税務上も損金算入が否認されるリスクが大きいため、600万円の引当金計上が適切です。"
+          }
+        ]
+      }
+    ],
+    "fassPoint": "【債権評価・貸倒引当金】法的手続開始等の先に対する債権は「破産更生債権等」に区分変更し、担保処分見込額・保証回収見込額を控除した残額（回収不能見込額）を貸倒引当金として計上します（財務内容評価法）。"
+  },
+  {
+    "id": "asset_08",
+    "category": "assets",
+    "month": "2月（期末前）",
+    "subCategory": "固定資産",
+    "title": "使わない旧プレス機を撤去・廃棄した！",
+    "evidence": {
+      "documentTitle": "固定資産台帳・廃棄証明書（旧プレス機）",
+      "items": [
+        { "label": "取得原価", "value": "500万円" },
+        { "label": "減価償却累計額", "value": "380万円（帳簿価額120万円）" },
+        { "label": "廃棄業者への撤去費用", "value": "20万円（税抜）" },
+        { "label": "売却・スクラップ収入", "value": "0円" }
+      ]
+    },
+    "introDialogues": [
+      {
+        "speaker": "suzuki",
+        "mood": "normal",
+        "text": "そういえば報告が遅れたんだが、倉庫の奥に眠ってた旧プレス機を先週業者に頼んで廃棄してもらったよ。"
+      },
+      {
+        "speaker": "suzuki",
+        "mood": "thinking",
+        "text": "スクラップ価値はゼロで、撤去費に20万円払ったんだ。台帳はそのままで撤去費だけ経費にしとけばいいか？"
+      }
+    ],
+    "prompt": "固定資産台帳と廃棄証明書を踏まえ、適切な処理を選んでください",
+    "choices": [
+      {
+        "text": "台帳から旧プレス機を除却し、帳簿価額120万円と撤去費用20万円の計140万円を「固定資産除却損」に計上します。",
+        "isCorrect": true,
+        "impact": { "assetHealth": 5, "profit": -3, "auditRisk": -2 },
+        "reactionDialogues": [
+          {
+            "speaker": "suzuki",
+            "mood": "shock",
+            "text": "なるほど！モノがなくなってるのに台帳に残したままじゃいけないんだな。"
+          },
+          {
+            "speaker": "sato",
+            "mood": "smile",
+            "text": "完璧だ。固定資産の現物管理と台帳の一致は実務の基本中の基本。未償却残高120万円に撤去費用20万円を加えた140万円が除却損（特別損失）になるぞ。"
+          },
+          {
+            "speaker": "suzuki",
+            "mood": "smile",
+            "text": "よし、来月は工場全体の固定資産実査にも協力するから安心してくれ！"
+          }
+        ]
+      },
+      {
+        "text": "撤去費用20万円だけ「修繕費」で落とし、旧プレス機は台帳に残して通常通り減価償却を続けます。",
+        "isCorrect": false,
+        "impact": { "assetHealth": -10, "profit": 5, "auditRisk": 15 },
+        "reactionDialogues": [
+          {
+            "speaker": "takahashi",
+            "mood": "serious",
+            "text": "（実地棚卸・監査にて）台帳に載っている旧プレス機が工場に見当たりません。すでに廃棄済みとのことですが、いわゆる「簿外処分（実在性の欠如）」になっています。"
+          },
+          {
+            "speaker": "sato",
+            "mood": "angry",
+            "text": "実態のない資産がB/Sに120万円も残り、架空の減価償却費が出るところだった！すぐ除却処理に修正しよう。"
+          }
+        ]
+      },
+      {
+        "text": "台帳からは消しますが、取得原価500万円と撤去費20万円の合計520万円を「固定資産除却損」として計上します。",
+        "isCorrect": false,
+        "impact": { "assetHealth": -3, "profit": -15, "auditRisk": 12 },
+        "reactionDialogues": [
+          {
+            "speaker": "suzuki",
+            "mood": "shock",
+            "text": "うわっ、520万円も損失が出るのか！？そりゃ会社が赤字になっちまうよ！"
+          },
+          {
+            "speaker": "sato",
+            "mood": "serious",
+            "text": "減価償却累計額380万円を差し引くのを忘れているぞ！すでに過去の費用になっている分は除却損に含めない。残りの帳簿価額120万円＋撤去費20万円＝140万円が正しい金額だ。"
+          }
+        ]
+      }
+    ],
+    "fassPoint": "【固定資産・除却処理】廃棄・撤去した固定資産は台帳から消し「固定資産除却損＝帳簿価額（取得原価－減価償却累計額）－処分見込価額＋撤去費用」を特別損失に計上します。"
+  },
+  {
+    "id": "asset_09",
+    "category": "assets",
+    "month": "3月（期末決算）",
+    "subCategory": "棚卸資産",
+    "title": "3年売れていない旧型在庫、評価はどうする？",
+    "evidence": {
+      "documentTitle": "滞留在庫リスト・見積処分価格表（旧型モデルX）",
+      "items": [
+        { "label": "帳簿上の取得原価", "value": "400万円" },
+        { "label": "在庫滞留期間", "value": "3年以上動きなし（型落ち）" },
+        { "label": "見積売却価額", "value": "180万円" },
+        { "label": "販売直接経費（運賃等）", "value": "20万円" }
+      ]
+    },
+    "introDialogues": [
+      {
+        "speaker": "tanaka",
+        "mood": "hurry",
+        "text": "期末決算前だけど、倉庫に眠ってる旧型モデルX（原価400万円）のこと、見逃してくれないかな…。"
+      },
+      {
+        "speaker": "tanaka",
+        "mood": "normal",
+        "text": "ぶっちゃけ3年売れてないし、今処分しても売値は180万円（送料20万円かかる）が限界なんだ。でも評価損を出すと今期の利益が減るだろ？"
+      }
+    ],
+    "prompt": "滞留在庫リストを踏まえ、期末の棚卸資産評価を選んでください",
+    "choices": [
+      {
+        "text": "正味売却価額160万円（売価180万－経費20万）まで帳簿価額を切り下げ、差額240万円を棚卸資産評価損に計上します。",
+        "isCorrect": true,
+        "impact": { "assetHealth": 5, "profit": -5, "auditRisk": -2 },
+        "reactionDialogues": [
+          {
+            "speaker": "tanaka",
+            "mood": "shock",
+            "text": "ううっ…240万円も評価損が出るのか。でも確かに400万円で売れる見込みはないもんな。"
+          },
+          {
+            "speaker": "sato",
+            "mood": "smile",
+            "text": "正味売却価額の計算もバッチリだな（180万－20万＝160万）。売れない在庫を高値で抱え続ける方が将来のリスクが大きい。収益性低下は正直に反映するのが会計ルールだ。"
+          },
+          {
+            "speaker": "tanaka",
+            "mood": "normal",
+            "text": "わかった。これを機に滞留在庫を現金化するキャンペーンを企画するよ！"
+          }
+        ]
+      },
+      {
+        "text": "まだ実際に赤字で売ったわけではないので、取得原価400万円のまま据え置きます。",
+        "isCorrect": false,
+        "impact": { "assetHealth": -12, "profit": 10, "auditRisk": 16 },
+        "reactionDialogues": [
+          {
+            "speaker": "tanaka",
+            "mood": "smile",
+            "text": "助かった！これで期末の営業利益も守れたぞ！"
+          },
+          {
+            "speaker": "takahashi",
+            "mood": "serious",
+            "text": "（期末監査にて）3年以上滞留している旧型モデルXが原価400万円で評価されています。正味売却価額が160万円まで下落しており、収益性の低下による切下げ処理（簿価切下げ）が必須です。"
+          },
+          {
+            "speaker": "sato",
+            "mood": "angry",
+            "text": "これぞ典型的な「含み損の先送り」だ。棚卸資産は取得原価と正味売却価額のいずれか低い方で評価するルールだぞ！"
+          }
+        ]
+      },
+      {
+        "text": "販売直接経費は考慮せず、見積売却価額の180万円へ切り下げ、差額220万円を評価損に計上します。",
+        "isCorrect": false,
+        "impact": { "assetHealth": 0, "profit": -3, "auditRisk": 8 },
+        "reactionDialogues": [
+          {
+            "speaker": "takahashi",
+            "mood": "thinking",
+            "text": "切下げを行う方向性は正解ですが、計算に誤りがあります。販売直接経費20万円を控除していないため、在庫が20万円過大に評価されています。"
+          },
+          {
+            "speaker": "sato",
+            "mood": "serious",
+            "text": "惜しい！正味売却価額は「売価－見積追加製造原価－見積販売直接経費」だ。180万－20万＝160万円まで下げ、差額240万円を計上しよう。"
+          }
+        ]
+      }
+    ],
+    "fassPoint": "【棚卸資産・期末評価】棚卸資産は「正味売却価額（売価－見積追加製造原価－見積販売直接経費）」が取得原価を下回った場合、正味売却価額まで切り下げて差額を費用（売上原価等）計上します。"
+  },
+  {
+    "id": "asset_10",
+    "category": "assets",
+    "month": "3月（期末決算）",
+    "subCategory": "固定資産",
+    "title": "赤字が続く支店設備、減損の判定は？",
+    "evidence": {
+      "documentTitle": "減損会計 判定検討シート（地方支店）",
+      "items": [
+        { "label": "営業損益の推移", "value": "2期連続で営業赤字" },
+        { "label": "資産グループの帳簿価額", "value": "1,500万円" },
+        { "label": "割引前将来キャッシュ・フロー", "value": "1,100万円" },
+        { "label": "回収可能価額（高い方）", "value": "900万円" }
+      ]
+    },
+    "introDialogues": [
+      {
+        "speaker": "takahashi",
+        "mood": "serious",
+        "text": "いよいよ期末決算の最終局面ですね。地方支店の店舗設備ですが、2期連続の営業赤字が出ています。"
+      },
+      {
+        "speaker": "takahashi",
+        "mood": "thinking",
+        "text": "検討シートの通り、帳簿価額1,500万円に対して割引前将来キャッシュ・フローは1,100万円です。どのような判断になりますか？"
+      },
+      {
+        "speaker": "sato",
+        "mood": "normal",
+        "text": "おっ、最後の難関・減損会計だな。①兆候 ②認識 ③測定 の3ステップで冷静に答えよう！"
+      }
+    ],
+    "prompt": "減損検討シートを踏まえ、高橋会計士への回答を選んでください",
+    "choices": [
+      {
+        "text": "割引前CF（1,100万）が帳簿価額（1,500万）を下回るため減損を認識し、回収可能価額900万円まで減額して600万円の減損損失を計上します。",
+        "isCorrect": true,
+        "impact": { "assetHealth": 5, "profit": -5, "auditRisk": -2 },
+        "reactionDialogues": [
+          {
+            "speaker": "takahashi",
+            "mood": "smile",
+            "text": "完璧な回答です。①2期連続赤字（兆候あり）②割引前CF＜帳簿価額（認識する）③帳簿価額－回収可能価額＝600万円（測定）まで正確に整理できていますね。"
+          },
+          {
+            "speaker": "sato",
+            "mood": "smile",
+            "text": "素晴らしいぞ！1年間の実務イベントをすべて乗り切ってくれたな。胸を張って決算を締めよう！"
+          }
+        ]
+      },
+      {
+        "text": "割引前CF（1,100万円）と帳簿価額（1,500万円）の差額、400万円を減損損失として計上します。",
+        "isCorrect": false,
+        "impact": { "assetHealth": -5, "profit": -2, "auditRisk": 12 },
+        "reactionDialogues": [
+          {
+            "speaker": "takahashi",
+            "mood": "serious",
+            "text": "惜しいですが測定ステップが誤りです。「割引前CF」はあくまで減損を認識するかどうかの判定に使います。損失額は「回収可能価額（900万円）」との差額で計算します。"
+          },
+          {
+            "speaker": "sato",
+            "mood": "serious",
+            "text": "帳簿価額1,500万円－回収可能価額900万円＝600万円が減損損失だ。ここはFASSで最も引っかかりやすいポイントだからしっかり押さえておこう！"
+          }
+        ]
+      },
+      {
+        "text": "営業赤字が続いていても将来持ち直す可能性があるので、今回は減損損失を計上せず1,500万円のまま維持します。",
+        "isCorrect": false,
+        "impact": { "assetHealth": -15, "profit": 10, "auditRisk": 20 },
+        "reactionDialogues": [
+          {
+            "speaker": "takahashi",
+            "mood": "angry",
+            "text": "それは認められません。2期連続の営業赤字で減損の兆候があり、合理的な見積りである割引前CFも帳簿価額を下回っています。このままでは監査意見を限定付にせざるを得ません。"
+          },
+          {
+            "speaker": "sato",
+            "mood": "angry",
+            "text": "根拠のない「持ち直す希望」で減損を先送りするのはNGだ！回収可能価額900万円まで切り下げ、減損損失600万円（特別損失）を計上するぞ。"
+          }
+        ]
+      }
+    ],
+    "fassPoint": "【固定資産・減損会計】①減損の兆候（2期連続営業赤字等）→ ②減損損失の認識（割引前将来CF＜帳簿価額）→ ③測定（帳簿価額－回収可能価額）。回収可能価額は「正味売却価額」と「使用価値」の高い方を使います。"
+  }
+]

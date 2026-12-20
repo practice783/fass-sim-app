@@ -1,0 +1,18 @@
+{
+  "name": "FASS実務シミュレーション",
+  "short_name": "FASS実務ADV",
+  "description": "FASS検定（経理・財務スキル検定）の実務判断力をゲーム感覚で身につける会話形式（ノベル・ADV風）経理シミュレーションWebアプリ",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f0f4f8",
+  "theme_color": "#102a43",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

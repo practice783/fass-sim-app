@@ -1,0 +1,26 @@
+{
+  "name": "fass-sim-project",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "FASS検定（経理・財務スキル検定）の実務判断力をゲーム感覚で身につける会話形式（ノベル・ADV風）経理シミュレーションWebアプリ",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:standalone": "vite build && node scripts/build_standalone.mjs",
+    "preview": "vite preview",
+    "verify": "node scripts/verify_scenarios.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "vite": "^6.0.5"
+  }
+}

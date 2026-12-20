@@ -8,7 +8,7 @@ FASS検定（経理・財務スキル検定）の実務判断力を、中堅企�
 ### 1. GitHub Pages（おすすめ・自動デプロイ）
 `main` ブランチへプッシュすると GitHub Actions（`.github/workflows/deploy-pages.yml`）が自動で検証・ビルド・公開します。
 
-- 公開URL：`https://wantarot.github.io/fass-sim-app/`
+- 公開URL：`https://practice783.github.io/fass-sim-app/`
 - **スマホのホーム画面に追加（アプリ化）**：
   - iPhone（Safari）：共有ボタン → **「ホーム画面に追加」**
   - Android（Chrome）：メニュー → **「ホーム画面に追加」**
@@ -17,7 +17,7 @@ FASS検定（経理・財務スキル検定）の実務判断力を、中堅企�
 1. [Streamlit Community Cloud](https://share.streamlit.io/) に GitHub アカウントでログイン
 2. **Create app** → **Yup, I have an app** を選択
 3. 以下を指定して **Deploy!** をクリック：
-   - **Repository**: `Wantarot/fass-sim-app`
+   - **Repository**: `practice783/fass-sim-app`
    - **Branch**: `main`
    - **Main file path**: `streamlit_app.py`
 

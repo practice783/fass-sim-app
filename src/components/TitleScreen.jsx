@@ -5,8 +5,7 @@ import {
   BookOpen,
   Flame,
   Trash2,
-  CheckCircle2,
-  Lock,
+  Layers,
 } from 'lucide-react';
 import CharacterAvatar from './CharacterAvatar.jsx';
 import { CATEGORIES, CHARACTERS } from '../data/index.js';
@@ -16,6 +15,7 @@ export default function TitleScreen({
   answeredCount,
   correctCount,
   wrongCount,
+  unansweredCount,
   hasStarted,
   completedAll,
   onStartNew,
@@ -25,52 +25,40 @@ export default function TitleScreen({
   onRequestReset,
 }) {
   const charList = Object.values(CHARACTERS);
-  const canResume = hasStarted && !completedAll && answeredCount < totalCount;
+  const canResume = (hasStarted || answeredCount > 0) && unansweredCount > 0;
+  const activeCategories = CATEGORIES.filter((c) => c.available);
+  const upcomingCategories = CATEGORIES.filter((c) => !c.available);
 
   return (
     <div className="min-h-screen min-h-dvh flex flex-col">
       {/* Hero Band */}
       <div className="bg-navy-900 text-white pt-8 pb-10 px-5 shadow-md">
         <div className="max-w-lg mx-auto">
-          <div className="text-xs font-semibold tracking-wider text-amber-300 uppercase mb-2">
-            全分野統合対応｜収録 {totalCount}話
+          <div className="text-xs font-semibold tracking-wider text-amber-300 mb-2">
+            全分野統合タイムライン｜全{totalCount}話
           </div>
           <h1 className="text-2xl sm:text-[28px] font-extrabold leading-tight tracking-tight">
             FASS実務シミュレーション
           </h1>
           <p className="mt-2.5 text-sm text-navy-100 leading-relaxed">
-            中堅企業の経理担当として、営業・工場・監査法人との会話を通じて
-            期首〜期末の1年間に発生する実務イベントを判断するノベルADV学習アプリ。
+            中堅企業の経理担当として、期首4月〜期末3月の1年間に発生する実務イベントを
+            分野の垣根なく会話形式で判断するノベルADV学習アプリ。
           </p>
 
-          {/* 4-Field Architecture Strip */}
-          <div className="mt-5 grid grid-cols-4 gap-2">
-            {CATEGORIES.map((cat) => (
-              <div
-                key={cat.id}
-                className={`rounded-xl px-2 py-2 text-center border text-xs font-bold transition ${
-                  cat.available
-                    ? 'bg-white text-navy-900 border-white shadow-sm'
-                    : 'bg-navy-800/70 text-navy-300 border-navy-700'
-                }`}
-              >
-                <div className="flex items-center justify-center gap-1">
-                  {cat.available ? (
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                  ) : (
-                    <Lock className="w-3 h-3 shrink-0" />
-                  )}
-                  <span>{cat.label}</span>
-                </div>
-                <div
-                  className={`text-[10px] font-medium mt-0.5 tabular-nums ${
-                    cat.available ? 'text-navy-500' : 'text-navy-400'
-                  }`}
-                >
-                  {cat.available ? `${cat.count}話収録` : '追加予定'}
-                </div>
-              </div>
-            ))}
+          {/* Unified Coverage Summary */}
+          <div className="mt-5 rounded-xl bg-navy-800/80 border border-navy-700 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div className="flex items-center gap-1.5 font-bold text-white">
+              <Layers className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+              <span>
+                統合収録：
+                {activeCategories.map((c) => `${c.label}${c.count}話`).join(' ＋ ')}
+              </span>
+            </div>
+            {upcomingCategories.length > 0 && (
+              <span className="text-[11px] text-navy-300 font-medium">
+                順次追加：{upcomingCategories.map((c) => c.label).join('・')}
+              </span>
+            )}
           </div>
         </div>
       </div>
@@ -103,7 +91,7 @@ export default function TitleScreen({
               className="w-full py-3.5 px-4 rounded-xl bg-navy-900 hover:bg-navy-800 active:scale-[0.99] transition text-white font-bold text-base shadow-md flex items-center justify-center gap-2"
             >
               <Play className="w-5 h-5 fill-current" />
-              <span>続きから再開する（第{Math.min(answeredCount + 1, totalCount)}話〜）</span>
+              <span>続きから再開する（未プレイ {unansweredCount}話）</span>
             </button>
           ) : (
             <button
@@ -112,7 +100,11 @@ export default function TitleScreen({
               className="w-full py-3.5 px-4 rounded-xl bg-navy-900 hover:bg-navy-800 active:scale-[0.99] transition text-white font-bold text-base shadow-md flex items-center justify-center gap-2"
             >
               <Play className="w-5 h-5 fill-current" />
-              <span>{completedAll ? '最初からもう一度プレイ（4月〜）' : '4月からプレイ開始'}</span>
+              <span>
+                {completedAll
+                  ? `最初からもう一度プレイ（全${totalCount}話）`
+                  : `4月から1年間をプレイ開始（全${totalCount}話）`}
+              </span>
             </button>
           )}
 
@@ -135,7 +127,7 @@ export default function TitleScreen({
               className="w-full py-3 px-4 rounded-xl bg-white hover:bg-navy-50 active:scale-[0.99] transition text-navy-900 border-2 border-navy-200 font-bold text-sm flex items-center justify-center gap-2"
             >
               <BookOpen className="w-4 h-4 text-navy-700" />
-              <span>エピソード選択（全{totalCount}話）</span>
+              <span>エピソード一覧（全{totalCount}話・時系列）</span>
             </button>
 
             {canResume && (
@@ -145,7 +137,7 @@ export default function TitleScreen({
                 className="w-full py-2.5 px-4 rounded-xl bg-navy-50 hover:bg-navy-100 active:scale-[0.99] transition text-navy-700 font-semibold text-xs flex items-center justify-center gap-1.5"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
-                <span>第1話（4月）から通しでプレイする</span>
+                <span>第1話（4月）から全{totalCount}話を通しでやり直す</span>
               </button>
             )}
           </div>
@@ -166,7 +158,15 @@ export default function TitleScreen({
                 <CharacterAvatar
                   characterId={char.id}
                   character={char}
-                  mood={char.id === 'tanaka' ? 'hurry' : char.id === 'takahashi' ? 'serious' : char.id === 'sato' ? 'smile' : 'normal'}
+                  mood={
+                    char.id === 'tanaka'
+                      ? 'hurry'
+                      : char.id === 'takahashi'
+                        ? 'serious'
+                        : char.id === 'sato'
+                          ? 'smile'
+                          : 'normal'
+                  }
                   size="sm"
                 />
                 <div className="min-w-0 flex-1">

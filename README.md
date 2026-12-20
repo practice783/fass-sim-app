@@ -40,11 +40,11 @@ FASS検定（経理・財務スキル検定）の実務判断力を、中堅企�
 ## 少しずつ知識を増やすアップデート手順
 
 1. 該当分野のJSONにエピソードを追加します（空のファイルでもOK）：
-   - `src/data/scenarios_assets.json`（資産：現在10話）
-   - `src/data/scenarios_closing.json`（決算）
-   - `src/data/scenarios_tax.json`（税務）
-   - `src/data/scenarios_finance.json`（資金）
-   - 1件でも追加すると `src/data/index.js` が自動的にその分野を有効化し、件数表示・通しプレイのタイムライン（4月→3月順）へ組み込みます（手動で順序を指定したい場合は `timelineOrder` 数値を指定可能）。
+   - `src/data/scenarios_assets.json`（資産：10話収録）
+   - `src/data/scenarios_closing.json`（決算：10話収録）
+   - `src/data/scenarios_tax.json`（税務：追加予定）
+   - `src/data/scenarios_finance.json`（資金：追加予定）
+   - 1件でも追加すると `src/data/index.js` が自動的に1年間の統合タイムライン（4月→3月順）へ組み込みます（手動で順序を指定したい場合は `timelineOrder` 数値を指定可能）。
 2. 検証とスタンドアロン生成を実行します：
    ```bash
    npm run verify

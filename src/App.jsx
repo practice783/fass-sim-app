@@ -45,6 +45,12 @@ export default function App() {
     [progress.results, scenarios]
   );
 
+  const unansweredIds = useMemo(
+    () => scenarios.filter((s) => !progress.results[s.id]).map((s) => s.id),
+    [progress.results, scenarios]
+  );
+  const completedAll = answeredCount >= scenarios.length && scenarios.length > 0;
+
   // Clear gauge delta indicator shortly after answering
   useEffect(() => {
     if (!lastDelta) return undefined;
@@ -80,16 +86,19 @@ export default function App() {
   };
 
   const handleResume = () => {
-    const ids = scenarios.map((s) => s.id);
-    const nextUnanswered = scenarios.findIndex((s) => !progress.results[s.id]);
-    const startIdx =
-      nextUnanswered >= 0
-        ? nextUnanswered
-        : Math.min(progress.currentIndex || 0, scenarios.length - 1);
+    if (unansweredIds.length > 0) {
+      setMode('story');
+      setQueue(unansweredIds);
+      setQueuePos(0);
+      setLastDelta(null);
+      setView('game');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
 
     setMode('story');
-    setQueue(ids);
-    setQueuePos(startIdx);
+    setQueue(scenarios.map((s) => s.id));
+    setQueuePos(0);
     setLastDelta(null);
     setView('game');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -177,13 +186,11 @@ export default function App() {
   } else if (view === 'result') {
     statusLabel = `最終リザルト（全${scenarios.length}話）`;
   } else if (view === 'game' && activeScenario) {
+    const timelineIdx = scenarios.findIndex((s) => s.id === activeScenario.id);
     if (mode === 'revenge') {
       statusLabel = `${activeScenario.month}｜リベンジ ${queuePos + 1} / ${queue.length}話`;
-    } else if (mode === 'chapter') {
-      const idx = scenarios.findIndex((s) => s.id === activeScenario.id);
-      statusLabel = `${activeScenario.month}｜第${idx + 1}話 / 全${scenarios.length}話`;
     } else {
-      statusLabel = `${activeScenario.month}｜第${queuePos + 1}話 / 全${scenarios.length}話`;
+      statusLabel = `${activeScenario.month}｜第${timelineIdx + 1}話 / 全${scenarios.length}話`;
     }
   }
 
@@ -206,8 +213,9 @@ export default function App() {
           answeredCount={answeredCount}
           correctCount={correctCount}
           wrongCount={wrongIds.length}
+          unansweredCount={unansweredIds.length}
           hasStarted={progress.hasStarted}
-          completedAll={progress.completedAll}
+          completedAll={completedAll}
           onStartNew={handleStartNew}
           onResume={handleResume}
           onOpenChapters={() => setView('chapters')}

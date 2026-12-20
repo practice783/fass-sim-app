@@ -142,7 +142,7 @@ export function calculateFassRank(correctCount, totalCount, gauges) {
       badgeClass: 'bg-navy-900 text-amber-300 border-amber-400',
       satoMood: 'smile',
       comment:
-        '素晴らしい実務判断力だ！契約条件・証憑の確認から監査視点でのリスク回避まで完璧だったぞ。自信を持って決算・税務・資金の分野にも進んでほしい。',
+        '素晴らしい実務判断力だ！資産管理から月次・年次決算、監査対応まで1年間の実務を完璧にこなしてくれたな。これから増える論点もこの調子で制覇していこう！',
     };
   }
   if (rate >= 0.8) {

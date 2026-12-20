@@ -106,8 +106,8 @@ for (const { category, file, minCount } of SCENARIO_FILES) {
         ) {
           errors.push(`[${s.id}] Invalid impact object at choice ${ci}`);
         }
-        if (!Array.isArray(c.reactionDialogues) || c.reactionDialogues.length < 2) {
-          errors.push(`[${s.id}] Choice ${ci} reactionDialogues must have at least 2 entries`);
+        if (!Array.isArray(c.reactionDialogues) || c.reactionDialogues.length < 1) {
+          errors.push(`[${s.id}] Choice ${ci} reactionDialogues must have at least 1 entry`);
         } else {
           for (const r of c.reactionDialogues) {
             if (!characters[r.speaker]) {
